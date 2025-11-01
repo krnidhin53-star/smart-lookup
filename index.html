@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Lookup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.6;
+    }
+    #popup {
+      position: absolute;
+      background: #fff;
+      border: 1px solid #ccc;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      padding: 8px 12px;
+      border-radius: 6px;
+      max-width: 250px;
+      z-index: 9999;
+      display: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Smart Lookup Demo</h1>
+  <p>
+    Select a word like <b>Apple</b>, <b>Python</b>, or <b>ChatGPT</b> to see a popup with related info.
+  </p>
+
+  <div id="popup"></div>
+
+  <script>
+    const db = {
+      "apple": "A sweet fruit rich in fiber and vitamin C.",
+      "python": "A high-level programming language known for readability.",
+      "chatgpt": "An AI language model developed by OpenAI."
+    };
+
+    const popup = document.getElementById("popup");
+
+    document.addEventListener("mouseup", (e) => {
+      const selectedText = window.getSelection().toString().trim().toLowerCase();
+      if (selectedText && db[selectedText]) {
+        const rect = window.getSelection().getRangeAt(0).getBoundingClientRect();
+        popup.innerText = db[selectedText];
+        popup.style.left = `${rect.left + window.scrollX}px`;
+        popup.style.top = `${rect.bottom + window.scrollY + 5}px`;
+        popup.style.display = "block";
+      } else {
+        popup.style.display = "none";
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!popup.contains(e.target)) popup.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
