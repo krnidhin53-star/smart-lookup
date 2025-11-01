@@ -1,45 +1,63 @@
-<script>
-  const db = {
-    "apple": "A sweet fruit rich in fiber and vitamin C.",
-    "python": "A high-level programming language known for readability.",
-    "chatgpt": "An AI language model developed by OpenAI."
-  };
-
-  const popup = document.createElement("div");
-  popup.id = "popup";
-  popup.style.position = "absolute";
-  popup.style.background = "#fff";
-  popup.style.border = "1px solid #ccc";
-  popup.style.boxShadow = "0 2px 8px rgba(0,0,0,0.15)";
-  popup.style.padding = "8px 12px";
-  popup.style.borderRadius = "6px";
-  popup.style.maxWidth = "250px";
-  popup.style.zIndex = "9999";
-  popup.style.display = "none";
-  popup.style.fontSize = "14px";
-  document.body.appendChild(popup);
-
-  document.addEventListener("mouseup", (e) => {
-    const selectedText = window.getSelection().toString().trim().toLowerCase();
-    if (selectedText && db[selectedText]) {
-      const range = window.getSelection().getRangeAt(0);
-      const rect = range.getBoundingClientRect();
-      popup.textContent = db[selectedText];
-      popup.style.left = `${rect.left + window.scrollX}px`;
-      popup.style.top = `${rect.bottom + window.scrollY + 5}px`;
-      popup.style.display = "block";
-    } else {
-      popup.style.display = "none";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Lookup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.6;
     }
-  });
+  </style>
+</head>
+<body>
 
-  document.addEventListener("click", (e) => {
-    if (!popup.contains(e.target)) {
-      popup.style.display = "none";
-    }
-  });
-</script>
+  <h1>Smart Lookup Demo</h1>
+  <p>
+    Select a word like <b>Apple</b>, <b>Python</b>, or <b>ChatGPT</b> to see a popup appear below it.
+  </p>
 
+  <script>
+    const db = {
+      "apple": "A sweet fruit rich in fiber and vitamin C.",
+      "python": "A high-level programming language known for readability.",
+      "chatgpt": "An AI language model developed by OpenAI."
+    };
+
+    const popup = document.createElement("div");
+    popup.id = "popup";
+    popup.style.position = "absolute";
+    popup.style.background = "#fff";
+    popup.style.border = "1px solid #ccc";
+    popup.style.boxShadow = "0 2px 8px rgba(0,0,0,0.15)";
+    popup.style.padding = "8px 12px";
+    popup.style.borderRadius = "6px";
+    popup.style.maxWidth = "250px";
+    popup.style.zIndex = "9999";
+    popup.style.display = "none";
+    popup.style.fontSize = "14px";
+    document.body.appendChild(popup);
+
+    document.addEventListener("mouseup", () => {
+      const selectedText = window.getSelection().toString().trim().toLowerCase();
+      if (selectedText && db[selectedText]) {
+        const range = window.getSelection().getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+        popup.textContent = db[selectedText];
+        popup.style.left = `${rect.left + window.scrollX}px`;
+        popup.style.top = `${rect.bottom + window.scrollY + 5}px`;
+        popup.style.display = "block";
+      } else {
+        popup.style.display = "none";
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!popup.contains(e.target)) popup.style.display = "none";
+    });
+  </script>
 
 </body>
 </html>
